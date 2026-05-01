@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>เส้นทางครู ของเจ้ากวางน้อย 2026 · Littledeer Pilates Journey</title>
+<style>
+:root{
+  --bg:#EFE6D2; --bg-soft:#F5EBD4; --fg:#3F2410; --muted:#8A6B45; --line:#D9C9A8;
+  --card:#FAF3E0; --card-soft:rgba(255,255,255,0.55);
+  --green:#7FA854; --green-deep:#4A7A28; --green-tint:rgba(127,168,84,0.15);
+  --orange:#C97B5C; --orange-tint:rgba(201,123,92,0.15);
+  --honey:#D4A148; --honey-tint:rgba(212,161,72,0.18);
+  --sage:#A8B89B; --warm-brown:#8B5A1C;
+  --shadow:0 8px 28px rgba(80,55,30,0.12);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);
+  font-family:"IBM Plex Sans Thai","Sukhumvit Set",-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.55}
+.section{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 24px;position:relative}
+.section.tall{min-height:120vh}
+.wrap{max-width:1080px;width:100%;margin:0 auto}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;margin:0 0 .35em;color:#3F2410}
+h1{font-size:clamp(36px,7vw,80px);line-height:1.05}
+h2{font-size:clamp(28px,4.5vw,52px);line-height:1.1;margin-bottom:24px}
+h3{font-size:clamp(18px,2.2vw,24px);color:var(--muted);font-weight:500}
+p{color:#5A3B1F;font-size:clamp(16px,1.7vw,18px);margin:0 0 16px}
+.muted{color:var(--muted)}
+.accent{color:var(--green-deep)}
+.tag{display:inline-block;padding:6px 14px;border:1px solid var(--line);background:var(--card-soft);border-radius:99px;font-size:13px;color:var(--muted);margin-bottom:24px;font-weight:500}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal.d2{transition-delay:.18s}
+.reveal.d3{transition-delay:.34s}
+.reveal.d4{transition-delay:.5s}
+.reveal.d5{transition-delay:.66s}
+
+#hero{background:radial-gradient(ellipse at 70% 25%,rgba(255,236,200,0.65) 0%,rgba(255,236,200,0) 45%),linear-gradient(165deg,#F1E2C8 0%,#E8D4B5 50%,#DCC09B 100%)}
+#hero .stage{position:relative;height:60vh;display:flex;align-items:center;justify-content:center;margin-bottom:32px}
+#heroLeaves{position:absolute;inset:0;pointer-events:none}
+.hero-title-wrap{text-align:center;position:relative;z-index:2}
+.hero-stats{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.hero-stats .s{text-align:center}
+.hero-stats .s .n{font-size:34px;font-weight:800;color:var(--green-deep);font-variant-numeric:tabular-nums}
+.hero-stats .s .l{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+
+.deer-mark{font-size:64px;line-height:1;animation:float 4s ease-in-out infinite;display:inline-block;margin-bottom:14px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+.grid{display:grid;gap:24px}
+.grid.c2{grid-template-columns:1fr 1fr}
+.grid.c3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:780px){.grid.c2,.grid.c3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
+.card h3{margin-bottom:16px;color:var(--fg);font-weight:700}
+
+.persona{display:inline-flex;align-items:center;gap:10px;background:var(--green-tint);border:1px solid rgba(74,122,40,0.3);padding:10px 18px;border-radius:99px;color:var(--green-deep);font-weight:600;margin-bottom:16px}
+.persona .ic{width:8px;height:8px;background:var(--green);border-radius:50%;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+
+.section-label{font-size:13px;color:var(--green-deep);letter-spacing:.18em;text-transform:uppercase;font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.section-label::before{content:"";width:24px;height:1.5px;background:var(--green-deep)}
+
+#change{background:linear-gradient(180deg,#EFE6D2 0%,#E8DCBD 100%)}
+.compare{display:grid;grid-template-columns:1fr auto 1fr;gap:32px;align-items:center;margin:40px 0}
+@media (max-width:780px){.compare{grid-template-columns:1fr;gap:16px}.compare .arrow{transform:rotate(90deg);justify-self:center}}
+.body-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;text-align:center;box-shadow:var(--shadow)}
+.body-card .when{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;font-weight:600}
+.body-card svg{width:120px;height:120px}
+.silhouette{transform-origin:center;animation:breath 3.5s ease-in-out infinite}
+.silhouette.fluid{animation:breath 2.6s ease-in-out infinite}
+@keyframes breath{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.metric-row{display:flex;justify-content:space-around;margin-top:20px}
+.metric-row .m{text-align:center}
+.metric-row .v{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--green-deep)}
+.metric-row .v.before{color:var(--orange)}
+.metric-row .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.arrow{font-size:36px;color:var(--green-deep);justify-self:center;animation:arrowPulse 2s ease-in-out infinite}
+@keyframes arrowPulse{0%,100%{opacity:.4;transform:translateX(0)}50%{opacity:1;transform:translateX(8px)}}
+.delta-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:780px){.delta-row{grid-template-columns:repeat(2,1fr)}}
+.delta{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
+.delta .d{font-size:32px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--green-deep)}
+.delta .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:4px;font-weight:600}
+
+.months{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:end;height:300px;margin-top:28px}
+@media (max-width:600px){.months{gap:8px;height:240px}}
+.mcol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:8px;position:relative}
+.mbar{width:100%;background:linear-gradient(180deg,var(--green) 0%,var(--green-deep) 100%);border-radius:8px 8px 0 0;height:0;transition:height 1.4s cubic-bezier(.2,.8,.2,1);position:relative}
+.mbar.beg{background:linear-gradient(180deg,#A8C57F 0%,#7FA854 100%)}
+.mbar.int{background:linear-gradient(180deg,#E5C99A 0%,#C9A165 100%)}
+.mbar.adv{background:linear-gradient(180deg,#E5B5AB 0%,#C97B5C 100%)}
+.mbar:hover{filter:brightness(1.08)}
+.mbar .ct{position:absolute;top:-26px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:700;color:var(--fg)}
+.mlabel{font-size:12px;color:var(--muted);text-align:center;line-height:1.3;font-weight:500}
+.mlabel strong{display:block;color:var(--fg);font-weight:700;margin-bottom:2px}
+.story-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+@media (max-width:780px){.story-notes{grid-template-columns:1fr}}
+.note{background:var(--card);border-left:4px solid var(--green-deep);padding:16px 20px;border-radius:8px}
+.note.peach{border-left-color:var(--warm-brown)}
+.note.coral{border-left-color:var(--orange)}
+.note .when{font-size:12px;color:var(--green-deep);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.note.peach .when{color:var(--warm-brown)}
+.note.coral .when{color:var(--orange)}
+.note .what{font-size:14px;color:#5A3B1F;margin-top:6px;line-height:1.55}
+
+#skills{background:linear-gradient(180deg,#E8DCBD 0%,#DEC9A0 100%)}
+.skill-grid{display:grid;grid-template-columns:auto repeat(6,1fr);gap:6px;background:var(--card);padding:22px;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.skill-grid .head{font-size:11px;font-weight:700;color:var(--muted);text-align:center;padding:6px 4px;text-transform:uppercase;letter-spacing:.06em}
+.skill-grid .row-label{font-size:13px;font-weight:600;color:var(--fg);padding:10px 8px;display:flex;align-items:center}
+.cell{aspect-ratio:1.2;border-radius:6px;background:#E8DDC8;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative}
+.cell:hover{transform:scale(1.1);box-shadow:0 4px 14px rgba(80,55,30,0.2);z-index:3}
+.cell.l1{background:#DCD0B5}.cell.l2{background:#C5D0A8}.cell.l3{background:#A4BC85}.cell.l4{background:#7FA854}.cell.l5{background:#5A8C36}
+.cell .lvl{font-size:11px;font-weight:700;color:rgba(60,40,15,0.55)}
+.cell.l3 .lvl,.cell.l4 .lvl,.cell.l5 .lvl{color:#fff}
+.legend{display:flex;align-items:center;gap:12px;justify-content:center;margin-top:20px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.legend .sw{width:16px;height:16px;border-radius:4px;display:inline-block;margin:0 2px;vertical-align:middle}
+
+#weekends{background:linear-gradient(180deg,#DEC9A0 0%,#E8DCBD 100%)}
+.day-picker{display:flex;gap:8px;overflow-x:auto;padding:14px 4px;margin-bottom:24px;scrollbar-width:thin;scrollbar-color:var(--green) transparent}
+.day-picker::-webkit-scrollbar{height:6px}
+.day-picker::-webkit-scrollbar-thumb{background:var(--green);border-radius:3px}
+.day-pill{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:78px;padding:12px 8px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;cursor:pointer;transition:all .2s;font-size:12px;text-align:center;color:var(--muted)}
+.day-pill:hover{border-color:var(--green);transform:translateY(-3px)}
+.day-pill.active{background:var(--green-deep);border-color:var(--green-deep);color:#fff}
+.day-pill.active .dp-rec,.day-pill.active .dp-date{color:#fff}
+.day-pill .dp-tier{font-size:10px;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.day-pill .dp-date{font-size:18px;font-weight:800;color:var(--fg);margin:3px 0;line-height:1}
+.day-pill .dp-mon{font-size:11px;font-weight:600}
+.day-pill .dp-dot{width:8px;height:8px;border-radius:50%;margin-top:6px}
+.day-pill .dp-dot.green{background:var(--green)}
+.day-pill .dp-dot.honey{background:var(--honey)}
+.day-pill .dp-dot.coral{background:var(--orange)}
+.weekend-detail{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px;box-shadow:var(--shadow)}
+.wd-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;flex-wrap:wrap;gap:16px}
+.wd-date{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.wd-title{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:6px 0;color:var(--fg)}
+.wd-zone{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:99px;font-size:13px;font-weight:700}
+.wd-zone.green{background:var(--green-tint);color:var(--green-deep);border:1.5px solid rgba(74,122,40,0.3)}
+.wd-zone.honey{background:var(--honey-tint);color:var(--warm-brown);border:1.5px solid rgba(155,113,40,0.3)}
+.wd-zone.coral{background:var(--orange-tint);color:var(--orange);border:1.5px solid rgba(155,71,52,0.3)}
+.wd-zone .ic{width:8px;height:8px;border-radius:50%;background:currentColor;animation:pulse 1.6s ease-in-out infinite}
+.wd-section{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.wd-section h4{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px;font-weight:700}
+.wd-list{list-style:none;padding:0;margin:0}
+.wd-list li{padding:12px 16px;background:var(--bg-soft);border-radius:10px;margin-bottom:8px;display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--fg)}
+.wd-list li .icn{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex:0 0 24px;font-weight:800;font-size:14px;background:var(--green-tint);color:var(--green-deep)}
+.wd-equipment{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.wo-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:var(--bg-soft);border:1px solid var(--line);border-radius:99px;font-size:12px;color:var(--fg);font-weight:600}
+.wo-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+
+#future{background:linear-gradient(180deg,#E8DCBD 0%,#F1E5CC 100%)}
+.future-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:32px}
+@media (max-width:780px){.future-grid{grid-template-columns:1fr}}
+.fcard{background:var(--card);border-radius:20px;padding:30px;border:1px solid var(--line);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.fcard.green::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--green)}
+.fcard.honey::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--honey)}
+.fcard .num{font-size:44px;font-weight:800;color:var(--green-deep);line-height:1;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.fcard.honey .num{color:var(--warm-brown)}
+.fcard h3{color:var(--fg);font-size:22px;font-weight:700;margin-bottom:6px}
+.fcard p{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:14px}
+.fcard ul{list-style:none;padding:0;margin:0}
+.fcard ul li{padding:8px 0;font-size:14px;color:var(--fg);border-bottom:1px dashed rgba(155,113,40,0.2);display:flex;justify-content:space-between}
+.fcard ul li:last-child{border-bottom:none}
+.fcard ul li .l{color:var(--muted);font-weight:500}
+.fcard ul li .v{font-weight:700}
+
+.final-card{background:linear-gradient(135deg,#F5EBD4 0%,#E8DCBD 100%);border:2px solid rgba(74,122,40,0.25);border-radius:24px;padding:48px 40px;text-align:center;margin-top:48px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.final-card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(127,168,84,0.12) 0,transparent 50%)}
+.final-card>*{position:relative}
+.final-card .deer-mark{font-size:54px;margin-bottom:16px}
+.final-card h2{margin-bottom:8px;font-size:38px}
+.final-card .quote{font-size:20px;color:var(--fg);font-style:italic;margin:24px 0 20px;font-weight:400;line-height:1.6;font-family:Georgia,'Times New Roman',serif}
+.final-card .line-cta{display:inline-block;background:#fff;border:3px solid var(--green-deep);border-radius:14px;padding:14px 32px;margin:8px 0;animation:pulseGlow 2.4s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(74,122,40,0.4)}50%{box-shadow:0 0 0 18px rgba(74,122,40,0)}}
+.final-card .line-label{font-size:11px;color:var(--muted);letter-spacing:.18em;font-weight:700;margin-bottom:3px;text-transform:uppercase}
+.final-card .line-name{font-size:24px;font-weight:800;color:var(--green-deep)}
+.final-card .sig{color:var(--muted);font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-top:14px;font-weight:600}
+
+.scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;font-weight:700;animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0);opacity:.6}50%{transform:translateX(-50%) translateY(6px);opacity:1}}
+
+footer{padding:48px 24px;text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+
+.navfloat{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:10px}
+@media (max-width:780px){.navfloat{display:none}}
+.navfloat a{width:11px;height:11px;border-radius:50%;background:rgba(95,55,25,0.18);border:1.5px solid rgba(95,55,25,0.25);cursor:pointer;display:block;transition:all .25s;text-decoration:none;position:relative}
+.navfloat a:hover,.navfloat a.active{background:var(--green-deep);border-color:var(--green-deep);transform:scale(1.4)}
+.navfloat a span{position:absolute;right:22px;top:-3px;background:var(--card);padding:5px 12px;border-radius:6px;font-size:11px;color:var(--muted);white-space:nowrap;opacity:0;pointer-events:none;border:1px solid var(--line);font-weight:600;transition:opacity .2s}
+.navfloat a:hover span{opacity:1}
+
+.refresh-badge{position:fixed;left:18px;bottom:18px;z-index:50;background:rgba(255,255,255,0.85);border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:11px;color:var(--muted);backdrop-filter:blur(8px);font-weight:600}
+</style>
+</head>
+<body>
+
+<div class="navfloat">
+  <a href="#hero" data-target="hero"><span>เริ่มต้น</span></a>
+  <a href="#identity" data-target="identity"><span>คุณคือใคร</span></a>
+  <a href="#change" data-target="change"><span>การเปลี่ยนแปลง</span></a>
+  <a href="#timeline" data-target="timeline"><span>ไทม์ไลน์</span></a>
+  <a href="#skills" data-target="skills"><span>ทักษะ</span></a>
+  <a href="#weekends" data-target="weekends"><span>9 weekends</span></a>
+  <a href="#future" data-target="future"><span>หลังจบ</span></a>
+</div>
+
+<div class="refresh-badge">LITTLEDEER · 2026</div>
+
+<section class="section" id="hero">
+  <div class="wrap">
+    <div class="stage">
+      <canvas id="heroLeaves"></canvas>
+      <div class="hero-title-wrap reveal in">
+        <span class="deer-mark">🦌</span>
+        <span class="tag">LITTLEDEER PILATES · กรกฎาคม–พฤศจิกายน 2026</span>
+        <h1>เส้นทางครู<br/><span class="accent">ของเจ้ากวางน้อย</span></h1>
+        <p class="muted">การเดินทาง 5 เดือน · 21 วัน · เพื่อเป็นครูพิลาทิสที่คิดเป็นและเข้าใจร่างกายจริง</p>
+      </div>
+    </div>
+    <div class="hero-stats reveal in d2">
+      <div class="s"><div class="n" data-count="21">0</div><div class="l">วันเรียน</div></div>
+      <div class="s"><div class="n" data-count="9">0</div><div class="l">weekends</div></div>
+      <div class="s"><div class="n" data-count="6">0</div><div class="l">อุปกรณ์</div></div>
+      <div class="s"><div class="n" data-count="450">0</div><div class="l">ชั่วโมงเรียนรู้</div></div>
+    </div>
+    <div class="scroll-hint">เลื่อนลงเพื่อดูเรื่องราว ↓</div>
+  </div>
+</section>
+
+<section class="section tall" id="identity">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="section-label">บทที่ 1</div>
+      <h2>คุณคือใคร?</h2>
+      <p class="muted" style="max-width:680px">ก่อนเริ่มเดินทาง — ลองทำความรู้จักตัวเอง คุณคือคนที่หลักสูตรนี้รอคอย</p>
+    </div>
+
+    <div class="persona reveal d2"><span class="ic"></span>The Mindful Mover · ผู้เคลื่อนไหวอย่างมีสติ</div>
+
+    <div class="grid c2" style="margin-top:24px">
+      <div class="card reveal d2">
+        <h3>คุณค่าที่คุณเชื่อ</h3>
+        <div style="font-size:17px;line-height:1.85;color:#3F2410">
+          <p style="margin:0 0 12px">คนที่เชื่อว่า <strong style="color:var(--green-deep)">ความปลอดภัย</strong> มาก่อนความเก่ง</p>
+          <p style="margin:0 0 12px">คนที่อยากเข้าใจ <strong style="color:var(--green-deep)">ร่างกายมนุษย์</strong> ก่อนสอนคนอื่น</p>
+          <p style="margin:0 0 12px">คนที่เลือก <strong style="color:var(--green-deep)">ค่อยเป็นค่อยไป</strong> มากกว่าหักโหม</p>
+          <p style="margin:0 0 12px">คนที่อยากเป็นครู — ไม่ใช่แค่ <strong style="color:var(--green-deep)">นำท่า</strong></p>
+          <p style="margin:0;color:var(--green)">กำลัง <strong>เดินทางสู่ตัวเองเวอร์ชันใหม่</strong> — ทุกบทเรียนคือก้าวที่ลึกขึ้น</p>
+        </div>
+      </div>
+      <div class="card reveal d3">
+        <h3>หลักสูตรนี้สำหรับ</h3>
+        <ul style="list-style:none;padding:0;margin:0">
+          <li style="padding:12px 0;border-bottom:1px dashed rgba(155,113,40,0.25);font-size:15px;display:flex;gap:12px"><span style="width:24px;height:24px;border-radius:6px;background:var(--green-tint);color:var(--green-deep);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">🌱</span>ผู้ที่อยากเป็นครูพิลาทิสอย่างจริงจัง</li>
+          <li style="padding:12px 0;border-bottom:1px dashed rgba(155,113,40,0.25);font-size:15px;display:flex;gap:12px"><span style="width:24px;height:24px;border-radius:6px;background:var(--green-tint);color:var(--green-deep);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">🌿</span>นักกายภาพ / ผู้ทำงานด้านสุขภาพ</li>
+          <li style="padding:12px 0;border-bottom:1px dashed rgba(155,113,40,0.25);font-size:15px;display:flex;gap:12px"><span style="width:24px;height:24px;border-radius:6px;background:var(--green-tint);color:var(--green-deep);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">🌀</span>ผู้ที่ต้องการเข้าใจการเคลื่อนไหวอย่างลึกซึ้ง</li>
+          <li style="padding:12px 0;font-size:15px;display:flex;gap:12px"><span style="width:24px;height:24px;border-radius:6px;background:var(--green-tint);color:var(--green-deep);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">🌾</span>คนที่อยากเติบโตทั้ง "ทักษะ" และ "ความเป็นมนุษย์"</li>
+        </ul>
+        <p class="muted" style="font-size:13px;margin-top:14px;font-style:italic;text-align:center">ไม่ต้องมีพื้นฐานพิลาทิสมาก่อน — แต่ต้องพร้อมเปิดใจ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="change">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="section-label">บทที่ 2</div>
+      <h2>ร่างกายและใจของคุณ <span class="accent">จะเปลี่ยน</span></h2>
+      <p class="muted" style="max-width:680px">ก่อนเริ่ม คุณคือผู้รักการเคลื่อนไหว — หลังจบ คุณคือครูที่อ่านร่างกายเป็น</p>
+    </div>
+
+    <div class="compare reveal d2">
+      <div class="body-card">
+        <div class="when">เริ่มต้น · กรกฎาคม 2026</div>
+        <svg viewBox="0 0 100 100"><path class="silhouette" d="M50 14 C40 14 36 22 38 30 C40 36 50 38 50 38 C50 38 60 36 62 30 C64 22 60 14 50 14 Z M50 40 C36 40 30 50 30 64 L30 86 L40 86 L40 70 L60 70 L60 86 L70 86 L70 64 C70 50 64 40 50 40 Z" fill="rgba(201,123,92,0.25)" stroke="var(--orange)" stroke-width="1.5"/></svg>
+        <div class="metric-row">
+          <div class="m"><div class="v before">~</div><div class="lbl">รู้จักท่า</div></div>
+          <div class="m"><div class="v before">×</div><div class="lbl">อ่าน Posture</div></div>
+        </div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="body-card">
+        <div class="when">จบหลักสูตร · พฤศจิกายน 2026</div>
+        <svg viewBox="0 0 100 100"><path class="silhouette fluid" d="M50 14 C40 14 36 22 38 30 C40 36 50 38 50 38 C50 38 60 36 62 30 C64 22 60 14 50 14 Z M50 40 C36 40 30 50 30 64 L30 86 L40 86 L40 70 L60 70 L60 86 L70 86 L70 64 C70 50 64 40 50 40 Z" fill="rgba(127,168,84,0.25)" stroke="var(--green-deep)" stroke-width="1.5"/></svg>
+        <div class="metric-row">
+          <div class="m"><div class="v">✓</div><div class="lbl">สอนได้จริง</div></div>
+          <div class="m"><div class="v">✓</div><div class="lbl">ออกแบบโปรแกรมได้</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="delta-row reveal d3">
+      <div class="delta"><div class="d" data-delta="+450">+0</div><div class="lbl">ชม. ประสบการณ์</div></div>
+      <div class="delta"><div class="d" data-delta="+6">+0</div><div class="lbl">อุปกรณ์ที่ใช้เป็น</div></div>
+      <div class="delta"><div class="d" data-delta="+21">+0</div><div class="lbl">วันลงมือฝึกสอน</div></div>
+      <div class="delta"><div class="d" data-delta="+1">+0</div><div class="lbl">อาชีพใหม่</div></div>
+    </div>
+
+    <p class="muted reveal d4" style="margin-top:24px;text-align:center;max-width:720px;margin-left:auto;margin-right:auto">
+      ไม่ใช่แค่ "ทำท่าได้มากขึ้น" — แต่คุณจะ
+      <strong style="color:var(--green-deep)">เข้าใจร่างกายของคุณและคนอื่นได้ลึกขึ้น</strong>
+      สื่อสารและช่วยเหลือคนได้อย่างมีสติและอ่อนโยน
+    </p>
+  </div>
+</section>
+
+<section class="section" id="timeline">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="section-label">บทที่ 3</div>
+      <h2>5 เดือน · 5 บท</h2>
+      <p class="muted" style="max-width:680px">แต่ละเดือนเล่าเรื่องของตัวเอง — ตั้งต้น ค่อยๆ ลึก พักจังหวะ แล้วบรรจบ</p>
+    </div>
+    <div class="months reveal d2" id="monthsBars">
+      <div class="mcol"><div class="mbar beg" data-h="65"><div class="ct">3 วัน</div></div><div class="mlabel"><strong>กรกฎาคม</strong>Beginner</div></div>
+      <div class="mcol"><div class="mbar beg" data-h="100"><div class="ct">6 วัน</div></div><div class="mlabel"><strong>สิงหาคม</strong>Beginner</div></div>
+      <div class="mcol"><div class="mbar int" data-h="35"><div class="ct">2 วัน</div></div><div class="mlabel"><strong>กันยายน</strong>Intermediate</div></div>
+      <div class="mcol"><div class="mbar int" data-h="65"><div class="ct">4 วัน</div></div><div class="mlabel"><strong>ตุลาคม</strong>Intermediate</div></div>
+      <div class="mcol"><div class="mbar adv" data-h="100"><div class="ct">6 วัน</div></div><div class="mlabel"><strong>พฤศจิกายน</strong>Advanced</div></div>
+    </div>
+    <div class="story-notes reveal d3">
+      <div class="note"><div class="when">ก.ค.–ส.ค. · ตั้งฐาน</div><div class="what">9 วัน · 4 weekends — เริ่มจาก Mat แล้วต่อด้วย Reformer Cadillac Chair Ladder Barrel Spine Corrector ค่อยๆ ทำความรู้จักร่างกายและอุปกรณ์</div></div>
+      <div class="note peach"><div class="when">ก.ย.–ต.ค. · ลึกขึ้น</div><div class="what">6 วัน · 3 weekends — Intermediate level สอนคิดวิเคราะห์ Posture และ Movement Pattern เริ่มออกแบบโปรแกรม</div></div>
+      <div class="note coral"><div class="when">พ.ย. · ขึ้นถึงพีค</div><div class="what">6 วัน · 3 weekends — Advanced + Case-based Learning + Teaching Lab รับ Feedback อย่างละเอียดเพื่อพร้อมเป็นครู</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="section-label">บทที่ 4</div>
+      <h2>6 อุปกรณ์ · ครบทุกแง่มุม</h2>
+      <p class="muted" style="max-width:680px">ทุกอุปกรณ์ ทุกระดับ — สีเข้มขึ้นเท่าไหร่ คุณจะลึกขึ้นเท่านั้น</p>
+    </div>
+
+    <div class="skill-grid reveal d2" style="margin-top:24px">
+      <div></div>
+      <div class="head">Mat</div>
+      <div class="head">Reformer</div>
+      <div class="head">Cadillac</div>
+      <div class="head">Chair</div>
+      <div class="head">Ladder<br>Barrel</div>
+      <div class="head">Spine<br>Corrector</div>
+
+      <div class="row-label">Beginner</div>
+      <div class="cell l3"><span class="lvl">●●●</span></div>
+      <div class="cell l2"><span class="lvl">●●</span></div>
+      <div class="cell l2"><span class="lvl">●●</span></div>
+      <div class="cell l2"><span class="lvl">●●</span></div>
+      <div class="cell l2"><span class="lvl">●●</span></div>
+      <div class="cell l2"><span class="lvl">●●</span></div>
+
+      <div class="row-label">Intermediate</div>
+      <div class="cell l4"><span class="lvl">●●●●</span></div>
+      <div class="cell l3"><span class="lvl">●●●</span></div>
+      <div class="cell l3"><span class="lvl">●●●</span></div>
+      <div class="cell l3"><span class="lvl">●●●</span></div>
+      <div class="cell l3"><span class="lvl">●●●</span></div>
+      <div class="cell l3"><span class="lvl">●●●</span></div>
+
+      <div class="row-label">Advanced</div>
+      <div class="cell l5"><span class="lvl">●●●●●</span></div>
+      <div class="cell l5"><span class="lvl">●●●●●</span></div>
+      <div class="cell l5"><span class="lvl">●●●●●</span></div>
+      <div class="cell l5"><span class="lvl">●●●●●</span></div>
+      <div class="cell l5"><span class="lvl">●●●●●</span></div>
+      <div class="cell l5"><span class="lvl">●●●●●</span></div>
+    </div>
+
+    <div class="legend reveal d3">
+      <span>ระดับความลึก</span>
+      <span class="sw" style="background:#DCD0B5"></span>
+      <span class="sw" style="background:#C5D0A8"></span>
+      <span class="sw" style="background:#A4BC85"></span>
+      <span class="sw" style="background:#7FA854"></span>
+      <span class="sw" style="background:#5A8C36"></span>
+      <span>เบา → ลึก</span>
+    </div>
+  </div>
+</section>
+
+<section class="section tall" id="weekends">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="section-label">บทที่ 5</div>
+      <h2>9 weekends · เลือกวันเรียนได้</h2>
+      <p class="muted" style="max-width:680px">เลือก weekend แต่ละสัปดาห์เพื่อดูว่าเราจะเจออะไร</p>
+    </div>
+
+    <div class="day-picker reveal d2" id="dayPicker">
+      <div class="day-pill active" data-d="0"><div class="dp-tier">Beginner</div><div class="dp-date">17–19</div><div class="dp-mon">ก.ค.</div><div class="dp-dot green"></div></div>
+      <div class="day-pill" data-d="1"><div class="dp-tier">Beginner</div><div class="dp-date">1–2</div><div class="dp-mon">ส.ค.</div><div class="dp-dot green"></div></div>
+      <div class="day-pill" data-d="2"><div class="dp-tier">Beginner</div><div class="dp-date">8–9</div><div class="dp-mon">ส.ค.</div><div class="dp-dot green"></div></div>
+      <div class="day-pill" data-d="3"><div class="dp-tier">Beginner</div><div class="dp-date">22–23</div><div class="dp-mon">ส.ค.</div><div class="dp-dot green"></div></div>
+      <div class="day-pill" data-d="4"><div class="dp-tier">Intermediate</div><div class="dp-date">26–27</div><div class="dp-mon">ก.ย.</div><div class="dp-dot honey"></div></div>
+      <div class="day-pill" data-d="5"><div class="dp-tier">Intermediate</div><div class="dp-date">10–11</div><div class="dp-mon">ต.ค.</div><div class="dp-dot honey"></div></div>
+      <div class="day-pill" data-d="6"><div class="dp-tier">Intermediate</div><div class="dp-date">24–25</div><div class="dp-mon">ต.ค.</div><div class="dp-dot honey"></div></div>
+      <div class="day-pill" data-d="7"><div class="dp-tier">Advanced</div><div class="dp-date">7–8</div><div class="dp-mon">พ.ย.</div><div class="dp-dot coral"></div></div>
+      <div class="day-pill" data-d="8"><div class="dp-tier">Advanced</div><div class="dp-date">21–22</div><div class="dp-mon">พ.ย.</div><div class="dp-dot coral"></div></div>
+      <div class="day-pill" data-d="9"><div class="dp-tier">Advanced</div><div class="dp-date">28–29</div><div class="dp-mon">พ.ย.</div><div class="dp-dot coral"></div></div>
+    </div>
+
+    <div class="weekend-detail reveal d3" id="weekendDetail">
+    </div>
+  </div>
+</section>
+
+<section class="section" id="future">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="section-label">บทที่ 6</div>
+      <h2>หลังจบ · เรา <span class="accent">ดูแลคุณต่อ</span></h2>
+      <p class="muted" style="max-width:680px">การเดินทางไม่ได้จบเมื่อคุณได้ certificate — มันเริ่มต้นใหม่</p>
+    </div>
+
+    <div class="future-grid reveal d2">
+      <div class="fcard green">
+        <div class="num">01</div>
+        <h3>ห้องซ้อมฟรี 6 เดือน</h3>
+        <p>หลังเรียนจบ ยังกลับมาฝึกกับอุปกรณ์จริงที่ Littledeer ได้เสมอ</p>
+        <ul>
+          <li><span class="l">ระยะเวลา</span><span class="v">6 เดือน</span></li>
+          <li><span class="l">ต่อครั้ง</span><span class="v">2–3 ชม.</span></li>
+          <li><span class="l">การจอง</span><span class="v">Line ล่วงหน้า 1 wk</span></li>
+          <li><span class="l">ค่าใช้จ่าย</span><span class="v" style="color:var(--green-deep)">ฟรี</span></li>
+        </ul>
+      </div>
+      <div class="fcard honey">
+        <div class="num">02</div>
+        <h3>ซื้ออุปกรณ์ราคาพิเศษ</h3>
+        <p>สำหรับครูที่อยากเริ่มเปิดสตูของตัวเอง — ส่วนลดตามระดับที่จบ</p>
+        <ul>
+          <li><span class="l">จบ Beginner</span><span class="v">ลด 10%</span></li>
+          <li><span class="l">จบ Intermediate</span><span class="v">ลด 20%</span></li>
+          <li><span class="l">จบ Advanced</span><span class="v" style="color:var(--green-deep)">ต้นทุน +10%</span></li>
+          <li><span class="l">ใช้สิทธิ์ภายใน</span><span class="v">1 ปี</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="final-card reveal d3">
+      <div class="deer-mark">🦌</div>
+      <span class="tag" style="background:var(--green-tint);color:var(--green-deep);border-color:rgba(74,122,40,0.3)">เปิดรับสมัครแล้ว</span>
+      <h2>สนใจสมัคร · ทักมาคุยกับเรา</h2>
+      <p class="muted" style="max-width:520px;margin:12px auto 0">ทักก่อนตัดสินใจได้เลย — เราอยากทำความรู้จักคุณ และช่วยให้คุณเลือกเส้นทางที่เหมาะกับตัวเอง</p>
+      <div class="line-cta">
+        <div class="line-label">LINE OFFICIAL</div>
+        <div class="line-name">Littledeer</div>
+      </div>
+      <p class="quote">"การเป็นครูที่ดี เริ่มจาก<br>การเข้าใจตัวเอง · การรับฟังผู้อื่น · และการเคลื่อนไหวอย่างมีความหมาย"</p>
+      <p class="sig">Kindness is first. Technique follows.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Littledeer Pilates · Comprehensive Teacher Training 2026 · ราชบุรี
+</footer>
+
+<script>
+const weekendData=[
+  {tier:"Beginner",zone:"green",date:"17–19 กรกฎาคม 2026",title:"เริ่มต้นจากศูนย์ · Mat",equip:["Mat","Online Anatomy"],focus:["ทำความรู้จักโครงสร้างร่างกาย","Functional Anatomy พื้นฐาน","Mat — 6 ท่าหลัก","ฟัง+เห็นตัวเองครั้งแรก"]},
+  {tier:"Beginner",zone:"green",date:"1–2 สิงหาคม 2026",title:"ทำความเข้าใจกับ Reformer",equip:["Reformer"],focus:["Reformer — สปริงและการต้าน","อ่าน Posture บน Reformer","ฝึกสอนคู่ครั้งแรก"]},
+  {tier:"Beginner",zone:"green",date:"8–9 สิงหาคม 2026",title:"Cadillac · เห็นช่องของร่างกาย",equip:["Cadillac"],focus:["Cadillac — รูปร่างและความเสถียร","การ traction และ assist","อ่าน Movement Pattern เบื้องต้น"]},
+  {tier:"Beginner",zone:"green",date:"22–23 สิงหาคม 2026",title:"Chair · Ladder Barrel · Spine Corrector",equip:["Chair","Ladder Barrel","Spine Corrector"],focus:["3 อุปกรณ์เสริม","ออกแบบ session ครั้งแรก","สอบ Beginner Lab"]},
+  {tier:"Intermediate",zone:"honey",date:"26–27 กันยายน 2026",title:"Mat ลึกขึ้น · Posture Lab",equip:["Mat"],focus:["Mat ระดับ Intermediate","Postural Analysis ขั้นจริง","ดูคนคนหนึ่งแล้ววางโปรแกรมได้"]},
+  {tier:"Intermediate",zone:"honey",date:"10–11 ตุลาคม 2026",title:"Reformer ขั้นสอง · Movement Pattern",equip:["Reformer"],focus:["Reformer Intermediate flows","อ่าน Movement Pattern ขั้นลึก","Case study 1"]},
+  {tier:"Intermediate",zone:"honey",date:"24–25 ตุลาคม 2026",title:"Cadillac+Tower · Chair · Barrel",equip:["Cadillac","Chair","Ladder Barrel","Spine Corrector"],focus:["Multi-equipment programming","Case study 2","Teaching Lab — รับ Feedback"]},
+  {tier:"Advanced",zone:"coral",date:"7–8 พฤศจิกายน 2026",title:"Mat · Reformer · Advanced flows",equip:["Mat","Reformer"],focus:["Advanced sequences","ออกแบบ session ระดับสูง","สอนกลุ่ม mock class"]},
+  {tier:"Advanced",zone:"coral",date:"21–22 พฤศจิกายน 2026",title:"Cadillac · Chair · Advanced Lab",equip:["Cadillac","Chair","Ladder Barrel","Spine Corrector"],focus:["Cadillac/Chair advanced","ดูแลผู้เรียน special case","Teaching Lab — ลึกที่สุด"]},
+  {tier:"Advanced",zone:"coral",date:"28–29 พฤศจิกายน 2026",title:"Final Lab · Case-based Learning",equip:["ทุกอุปกรณ์"],focus:["รับ case จริงและออกแบบโปรแกรม","Final Teaching Lab + Mentor","สอบจบ + Certificate"]}
+];
+
+function renderWeekend(i){
+  const w=weekendData[i];
+  const el=document.getElementById('weekendDetail');
+  el.innerHTML=`
+    <div class="wd-header">
+      <div>
+        <div class="wd-date">${w.tier} · ${w.date}</div>
+        <div class="wd-title">${w.title}</div>
+      </div>
+      <div class="wd-zone ${w.zone}"><span class="ic"></span>${w.tier} Weekend</div>
+    </div>
+    <div class="wd-section">
+      <h4>โฟกัสของวันนี้</h4>
+      <ul class="wd-list">
+        ${w.focus.map(f=>`<li><span class="icn">✓</span><span>${f}</span></li>`).join('')}
+      </ul>
+    </div>
+    <div class="wd-section">
+      <h4>อุปกรณ์ที่จะใช้</h4>
+      <div class="wd-equipment">
+        ${w.equip.map(e=>`<span class="wo-chip"><span class="dot"></span>${e}</span>`).join('')}
+      </div>
+    </div>
+  `;
+}
+renderWeekend(0);
+
+document.querySelectorAll('.day-pill').forEach((p,i)=>{
+  p.addEventListener('click',()=>{
+    document.querySelectorAll('.day-pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active');
+    renderWeekend(parseInt(p.getAttribute('data-d'),10));
+  });
+});
+
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      e.target.querySelectorAll('.reveal').forEach(r=>r.classList.add('in'));
+    }
+  });
+},{threshold:0.15});
+document.querySelectorAll('.reveal,.section').forEach(el=>io.observe(el));
+
+function animateCount(el,target,dur=1400){
+  const start=performance.now();
+  const t0=parseInt(el.textContent.replace(/[^\d-]/g,''))||0;
+  function step(t){
+    const p=Math.min((t-start)/dur,1);
+    const ease=1-Math.pow(1-p,3);
+    const v=Math.round(t0+(target-t0)*ease);
+    el.textContent=v.toLocaleString();
+    if(p<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+const counterIO=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target;
+      const target=parseInt(el.getAttribute('data-count'),10);
+      animateCount(el,target);
+      counterIO.unobserve(el);
+    }
+  });
+},{threshold:0.5});
+document.querySelectorAll('[data-count]').forEach(el=>counterIO.observe(el));
+
+const deltaIO=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target;
+      el.textContent=el.getAttribute('data-delta');
+      deltaIO.unobserve(el);
+    }
+  });
+},{threshold:0.5});
+document.querySelectorAll('[data-delta]').forEach(el=>deltaIO.observe(el));
+
+const barIO=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const h=e.target.getAttribute('data-h');
+      e.target.style.height=h+'%';
+      barIO.unobserve(e.target);
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('.mbar').forEach(b=>barIO.observe(b));
+
+const navLinks=document.querySelectorAll('.navfloat a');
+const sections=document.querySelectorAll('.section');
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY+window.innerHeight/2;
+  let activeId='hero';
+  sections.forEach(s=>{if(s.offsetTop<=y) activeId=s.id});
+  navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('data-target')===activeId));
+});
+
+(function(){
+  const c=document.getElementById('heroLeaves');
+  if(!c) return;
+  const ctx=c.getContext('2d');
+  function resize(){c.width=c.offsetWidth*devicePixelRatio;c.height=c.offsetHeight*devicePixelRatio}
+  resize();window.addEventListener('resize',resize);
+  const leaves=Array.from({length:18}).map(()=>({
+    x:Math.random()*c.width,y:Math.random()*c.height,
+    vx:(Math.random()-0.5)*0.4,vy:0.3+Math.random()*0.6,
+    r:6+Math.random()*10,a:Math.random()*Math.PI*2,
+    spin:(Math.random()-0.5)*0.02
+  }));
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    leaves.forEach(l=>{
+      l.x+=l.vx;l.y+=l.vy;l.a+=l.spin;
+      if(l.y>c.height+30){l.y=-30;l.x=Math.random()*c.width}
+      if(l.x<-30) l.x=c.width+30;
+      if(l.x>c.width+30) l.x=-30;
+      ctx.save();
+      ctx.translate(l.x,l.y);
+      ctx.rotate(l.a);
+      ctx.fillStyle='rgba(127,168,84,0.2)';
+      ctx.beginPath();
+      ctx.ellipse(0,0,l.r*0.6,l.r,0,0,Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
